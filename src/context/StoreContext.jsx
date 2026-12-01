@@ -7,22 +7,20 @@ export function StoreProvider({ children }) {
   const [categories, setCategories] = useState([])
   const [isLoading, setIsLoading] = useState(true)
 
-  useEffect(() => {
+    useEffect(() => {
     const fetchData = async () => {
       try {
-        // 👇 REEMPLAZA ESTO CON TUS DATOS DE GITHUB 👇
-        const user = "TU_USUARIO_GITHUB" 
-        const repo = "TU_REPOSITORIO" // ej. "nova-store"
-
-        // Descargamos el JSON directamente desde GitHub
-        const response = await fetch(`https://raw.githubusercontent.com/${user}/${repo}/main/src/data/products.json`)
+        // 👇 LA URL MÁS ESTABLE (SIN /refs/heads/) 👇
+        const url = "https://raw.githubusercontent.com/edbetgar-ebg/Nova/main/src/data/products.json"
+        
+        const response = await fetch(url)
         
         if (response.ok) {
           const data = await response.json()
           setProducts(data.products || [])
           setCategories(data.categories || [])
         } else {
-          console.error("No se pudo cargar el JSON desde GitHub")
+          console.error("Error al cargar el JSON. Status:", response.status)
         }
       } catch (error) {
         console.error("Error de conexión:", error)

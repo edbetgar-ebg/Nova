@@ -6,7 +6,9 @@ export default function ProductCard({ product }) {
   const { addToCart } = useCart()
   
   // Tomamos la primera imagen del array, o la propiedad 'image' por compatibilidad
-  const coverImage = product.images?.[0] || product.image
+  const coverImage = product.images && product.images.length > 0 
+  ? product.images[0] 
+  : (product.image || 'https://via.placeholder.com/300');
 
   const originalPrice = product.discount > 0 
     ? product.price / (1 - product.discount / 100) 
