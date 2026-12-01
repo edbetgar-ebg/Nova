@@ -34,6 +34,22 @@
       "commissionType": "percentage",
       "commissionValue": 10,
       "id": 1796154292938
+    },
+    {
+      "name": "Motorina",
+      "price": 2000,
+      "stock": 10,
+      "category": "Transporte",
+      "subcategory": "Eléctrico",
+      "description": "",
+      "images": [
+        "https://raw.githubusercontent.com/edbetgar-ebg/Nova/main/public/images/img-1796156532115-bd2squ.webp"
+      ],
+      "supplierId": "SUP-4M00",
+      "discount": 0,
+      "commissionType": "percentage",
+      "commissionValue": 10,
+      "id": 1796156537145
     }
   ],
   "categories": [
