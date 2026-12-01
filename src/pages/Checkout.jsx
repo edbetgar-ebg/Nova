@@ -52,7 +52,8 @@ export default function Checkout() {
         email: formData.email || 'No proporcionado',
         address: method === 'delivery' ? formData.address : 'Reservación en Tienda',
         items: cart.map(item => `${item.quantity}x ${item.name} - $${(item.price * item.quantity).toFixed(2)} | ${item.supplierId || 'SUP-DEFAULT'}`).join('\n'),
-        total: `$${getTotal().toFixed(2)}`
+        total: `$${getTotal().toFixed(2)}`,
+        orderId: `ORD-${Date.now()}`
       }
 
       // 👇 AQUÍ LEEMOS LA URL DEL ARCHIVO .ENV 👇

@@ -1,37 +1,37 @@
 @echo off
 echo =========================================
-echo    SUBIENDO CAMBIOS A GITHUB
+echo    SUBIENDO CAMBIOS Y DESPLEGANDO
 echo =========================================
 echo.
 
 :: 1. Pedir el mensaje del commit
 set /p commit_msg="Escribe el mensaje del commit: "
-
-:: Si no escribes nada, usa un mensaje por defecto
 if "%commit_msg%"=="" set commit_msg="Actualizacion automatica"
 
-:: 2. Agregar todos los cambios
+:: 2. Agregar cambios y hacer commit
 echo.
 echo [1/4] Preparando archivos...
 git add .
-
-:: 3. Hacer el commit
-echo.
 echo [2/4] Guardando cambios...
 git commit -m "%commit_msg%"
 
-:: 4. Traer cambios de GitHub por si acaso
+:: 3. Sincronizar con GitHub (por si hay cambios remotos)
 echo.
-echo [3/4] Sincronizando con GitHub...
+echo [3/4] Sincronizando...
 git pull origin main --rebase
 
-:: 5. Subir los cambios
+:: 4. Subir el código fuente a la rama main
 echo.
-echo [4/4] Subiendo a GitHub...
+echo [4/4] Subiendo codigo a main...
 git push origin main
+
+:: 5. COMPILAR Y DESPLEGAR EN GITHUB PAGES (La magia para que se vea en internet)
+echo.
+echo [5/5] Compilando y actualizando la pagina en vivo (GitHub Pages)...
+call npm run deploy
 
 echo.
 echo =========================================
-echo    ¡PROCESO TERMINADO!
+echo    ¡PROCESO TERMINADO! La pagina se actualizara en 1-2 minutos.
 echo =========================================
 pause

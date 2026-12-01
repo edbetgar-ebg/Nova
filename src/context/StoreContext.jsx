@@ -7,11 +7,11 @@ export function StoreProvider({ children }) {
   const [categories, setCategories] = useState([])
   const [isLoading, setIsLoading] = useState(true)
 
-    useEffect(() => {
+  useEffect(() => {
     const fetchData = async () => {
       try {
-        // 👇 LA URL MÁS ESTABLE (SIN /refs/heads/) 👇
-        const url = "https://raw.githubusercontent.com/edbetgar-ebg/Nova/main/src/data/products.json"
+        // 👇 URL ESCRITA DIRECTAMENTE, SIN VARIABLES 👇
+        const url = "https://raw.githubusercontent.com/edbetgar-ebg/Nova/refs/heads/main/src/data/products.json"
         
         const response = await fetch(url)
         
