@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  @apply bg-[#fafafa] text-neutral-900 dark:bg-neutral-950 dark:text-white transition-colors duration-300;
+}
