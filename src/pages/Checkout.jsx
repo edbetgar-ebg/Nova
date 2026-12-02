@@ -50,7 +50,7 @@ export default function Checkout() {
       const generatedOrderId = `ORD-${Date.now()}`
 
       const orderData = {
-        orderId: generatedOrderId, // <-- ID enviado a Google Sheets
+        orderId: generatedOrderId, // <-- ¡ESTA LÍNEA ES LA CLAVE!
         customerName: formData.name,
         phone: formData.phone,
         email: formData.email || 'No proporcionado',
