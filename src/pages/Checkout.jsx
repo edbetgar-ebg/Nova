@@ -24,7 +24,7 @@ export default function Checkout() {
 
   if (cart.length === 0) return null
 
-  const handleSubmit = async (e) => {
+    const handleSubmit = async (e) => {
     e.preventDefault()
     setSubmitError('')
     const newErrors = {}
@@ -32,9 +32,8 @@ export default function Checkout() {
     if (!formData.name.trim()) newErrors.name = 'El nombre es obligatorio'
     if (!validatePhone(formData.phone)) newErrors.phone = 'Teléfono inválido (8 dígitos)'
     if (formData.email && !validateEmail(formData.email)) newErrors.email = 'Correo inválido'
-    
     if (method === 'delivery') {
-      if (!validateCI(formData.ci)) newErrors.ci = 'Carné de Identidad inválido (11 dígitos)'
+      if (!validateCI(formData.ci)) newErrors.ci = 'Carné de Identidad inválido'
       if (!formData.address.trim()) newErrors.address = 'La dirección es obligatoria'
     }
 
@@ -46,11 +45,10 @@ export default function Checkout() {
     setIsSubmitting(true)
 
     try {
-      // 👇 GENERAMOS EL ID ÚNICO AQUÍ 👇
       const generatedOrderId = `ORD-${Date.now()}`
 
       const orderData = {
-        orderId: generatedOrderId, // <-- ¡ESTA LÍNEA ES LA CLAVE!
+        orderId: generatedOrderId,
         customerName: formData.name,
         phone: formData.phone,
         email: formData.email || 'No proporcionado',
@@ -63,7 +61,8 @@ export default function Checkout() {
 
       const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        // 🛡️ EL TRUCO ESTÁ AQUÍ: 'text/plain' SIN CHARSET
+        headers: { 'Content-Type': 'text/plain' }, 
         body: JSON.stringify(orderData)
       })
 
