@@ -46,14 +46,16 @@ export default function Checkout() {
     setIsSubmitting(true)
 
     try {
+      const nuevoOrderId = `ORD-${Date.now()}`;
+
       const orderData = {
+        orderId: nuevoOrderId, // <-- Lo enviamos al Excel
         customerName: formData.name,
         phone: formData.phone,
         email: formData.email || 'No proporcionado',
         address: method === 'delivery' ? formData.address : 'Reservación en Tienda',
         items: cart.map(item => `${item.quantity}x ${item.name} - $${(item.price * item.quantity).toFixed(2)} | ${item.supplierId || 'SUP-DEFAULT'}`).join('\n'),
-        total: `$${getTotal().toFixed(2)}`,
-        orderId: `ORD-${Date.now()}`
+        total: `$${getTotal().toFixed(2)}`
       }
 
       // 👇 AQUÍ LEEMOS LA URL DEL ARCHIVO .ENV 👇
