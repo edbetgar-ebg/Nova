@@ -24,7 +24,7 @@ export default function Checkout() {
 
   if (cart.length === 0) return null
 
-   const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setSubmitError('')
     const newErrors = {}
@@ -46,10 +46,11 @@ export default function Checkout() {
     setIsSubmitting(true)
 
     try {
-      const nuevoOrderId = `ORD-${Date.now()}`;
+      // 👇 GENERAMOS EL ID ÚNICO AQUÍ 👇
+      const generatedOrderId = `ORD-${Date.now()}`
 
       const orderData = {
-        orderId: nuevoOrderId, // <-- Lo enviamos al Excel
+        orderId: generatedOrderId, // <-- ID enviado a Google Sheets
         customerName: formData.name,
         phone: formData.phone,
         email: formData.email || 'No proporcionado',
@@ -58,15 +59,11 @@ export default function Checkout() {
         total: `$${getTotal().toFixed(2)}`
       }
 
-      // 👇 AQUÍ LEEMOS LA URL DEL ARCHIVO .ENV 👇
       const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL
 
       const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
-        // 👇 ESTO ES CLAVE PARA EVITAR EL ERROR DE CORS 👇
-        headers: { 
-          'Content-Type': 'text/plain;charset=utf-8' 
-        },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(orderData)
       })
 
@@ -114,10 +111,12 @@ export default function Checkout() {
 
         <div className="space-y-4">
           <h2 className="text-xl font-bold">Tus Datos</h2>
+          
           <div>
             <input type="text" placeholder="Nombre completo *" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="w-full p-3 rounded-lg border dark:bg-neutral-800 dark:border-neutral-700" />
             {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
           </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <input type="tel" placeholder="Teléfono (ej. 55555555) *" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} className="w-full p-3 rounded-lg border dark:bg-neutral-800 dark:border-neutral-700" />
@@ -128,6 +127,7 @@ export default function Checkout() {
               {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
             </div>
           </div>
+
           {method === 'delivery' && (
             <>
               <div>
