@@ -6,12 +6,12 @@
       "stock": 10,
       "category": "Energia",
       "subcategory": "",
-      "description": "",
+      "description": "kjnlojknb",
       "images": [
         "https://raw.githubusercontent.com/edbetgar-ebg/Nova/main/public/images/img-1796154990866-54wpf.webp"
       ],
       "supplierId": "SUP-4M00",
-      "discount": 0,
+      "discount": 10,
       "commissionType": "percentage",
       "commissionValue": 10,
       "id": 1796154292938
