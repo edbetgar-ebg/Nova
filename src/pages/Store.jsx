@@ -56,11 +56,7 @@ export default function Store() {
 
       <div className="max-w-7xl mx-auto px-6 py-16">
         
-        <FadeIn>
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold tracking-tighter mb-4">Colección Esencial</h2>
-          </div>
-        </FadeIn>
+        
 
         {/* Barra de Filtros */}
         <FadeIn delay={0.1}>
