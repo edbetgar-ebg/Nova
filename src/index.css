@@ -6,7 +6,26 @@
   --font-sans: 'Inter', sans-serif;
 }
 
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
 body {
   font-family: var(--font-sans);
-  @apply bg-[#fafafa] text-neutral-900 dark:bg-neutral-950 dark:text-white transition-colors duration-300;
+  /* Fondo Carbono Oscuro (#1c1c1e) y fondo claro normal */
+  @apply bg-[#fafafa] text-neutral-900 dark:bg-[#1c1c1e] dark:text-neutral-100;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Efecto Cristal Opaco para modo claro */
+.glass-card {
+  @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-sm;
+}
+.dark .glass-card {
+  @apply bg-[#2c2c2e] border-neutral-700/50 shadow-none;
 }

@@ -11,6 +11,8 @@ function App() {
     <div className="min-h-screen bg-[#fafafa] dark:bg-neutral-950 text-neutral-900 dark:text-white font-sans transition-colors duration-300">
       <Navbar />
       <Routes>
+        <Route path="/category/:categoryName" element={<Store />} />
+<Route path="/" element={<Store />} />
         <Route path="/" element={<Store />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/product/:id" element={<ProductDetail />} />
