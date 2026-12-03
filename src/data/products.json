@@ -11,15 +11,6 @@
       "discount": 10
     },
     {
-      "id": 2,
-      "name": "Chaqueta de Cuero",
-      "price": 120,
-      "category": "Mujer",
-      "stock": 20,
-      "description": "Chaqueta de cuero genuino.",
-      "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop"
-    },
-    {
       "name": "Ecoflow",
       "price": 570,
       "stock": 10,
