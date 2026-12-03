@@ -24,7 +24,7 @@ export default function Checkout() {
 
   if (cart.length === 0) return null
 
-    const handleSubmit = async (e) => {
+      const handleSubmit = async (e) => {
     e.preventDefault()
     setSubmitError('')
     const newErrors = {}
@@ -45,10 +45,11 @@ export default function Checkout() {
     setIsSubmitting(true)
 
     try {
+      // 👇 ESTO ES LO QUE DEBE ESTAR AHÍ 👇
       const generatedOrderId = `ORD-${Date.now()}`
 
       const orderData = {
-        orderId: generatedOrderId,
+        orderId: generatedOrderId, // <-- ESTO ENVÍA EL ID A GOOGLE
         customerName: formData.name,
         phone: formData.phone,
         email: formData.email || 'No proporcionado',
@@ -61,7 +62,7 @@ export default function Checkout() {
 
       const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
-        // 🛡️ EL TRUCO ESTÁ AQUÍ: 'text/plain' SIN CHARSET
+        // 🛡️ EL TRUCO ESTÁ AQUÍ: 'text/plain' (SIN charset)
         headers: { 'Content-Type': 'text/plain' }, 
         body: JSON.stringify(orderData)
       })
