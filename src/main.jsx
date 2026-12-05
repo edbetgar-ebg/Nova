@@ -1,21 +1,20 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { HashRouter } from 'react-router-dom' // <-- HashRouter
 import App from './App.jsx'
 import './index.css'
-
-import { ThemeProvider } from './context/ThemeContext'
-import { CartProvider } from './context/CartContext'
 import { StoreProvider } from './context/StoreContext'
+import { CartProvider } from './context/CartContext'
+import { ThemeProvider } from './context/ThemeContext'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ThemeProvider>
       <StoreProvider>
         <CartProvider>
-          <BrowserRouter>
+          <HashRouter>
             <App />
-          </BrowserRouter>
+          </HashRouter>
         </CartProvider>
       </StoreProvider>
     </ThemeProvider>
